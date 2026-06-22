@@ -1,0 +1,16 @@
+@model IEnumerable<LibraryMS.ViewModels.Query2ViewModel>
+@{ ViewBag.Title = "Query 2: Borrow Counts"; }
+
+<h2>Query 2 — Book Title, Total Times Borrowed</h2>
+<table class="table table-bordered table-striped">
+    <thead><tr><th>Book Title</th><th>Total Times Borrowed</th></tr></thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>@row.BookTitle</td>
+                <td>@row.TotalTimesBorrowed</td>
+            </tr>
+        }
+    </tbody>
+</table>

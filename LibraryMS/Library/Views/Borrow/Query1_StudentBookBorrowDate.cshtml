@@ -1,0 +1,17 @@
+@model IEnumerable<LibraryMS.ViewModels.Query1ViewModel>
+@{ ViewBag.Title = "Query 1: Borrow Details"; }
+
+<h2>Query 1 — Student Name, Book Title, Borrow Date</h2>
+<table class="table table-bordered table-striped">
+    <thead><tr><th>Student Name</th><th>Book Title</th><th>Borrow Date</th></tr></thead>
+    <tbody>
+        @foreach (var row in Model)
+        {
+            <tr>
+                <td>@row.StudentName</td>
+                <td>@row.BookTitle</td>
+                <td>@row.BorrowDate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>

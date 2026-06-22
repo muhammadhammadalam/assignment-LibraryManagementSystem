@@ -1,0 +1,12 @@
+@model LibraryMS.Models.Book
+@{ ViewBag.Title = "Delete Book"; }
+
+<h2>Delete Book</h2>
+<p>Are you sure you want to delete "<strong>@Model.Title</strong>" by @Model.Author?</p>
+
+@using (Html.BeginForm("Delete", "Books", FormMethod.Post))
+{
+    @Html.HiddenFor(m => m.BookID)
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+}

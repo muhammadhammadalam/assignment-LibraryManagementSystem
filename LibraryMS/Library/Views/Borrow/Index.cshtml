@@ -1,0 +1,26 @@
+@model IEnumerable<LibraryMS.Models.Book>
+@{ ViewBag.Title = "Browse Books"; }
+
+<h2>Available Books</h2>
+<div class="row">
+    @foreach (var book in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                @if (!string.IsNullOrEmpty(book.CoverImage))
+                {
+                    <img src="@book.CoverImage" class="card-img-top" style="height:200px;object-fit:cover;" />
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@book.Title</h5>
+                    <p class="card-text">by @book.Author</p>
+                    @using (Html.BeginForm("BorrowBook", "Borrow", FormMethod.Post))
+                    {
+                        @Html.Hidden("bookId", book.BookID)
+                        <button type="submit" class="btn btn-primary">Borrow</button>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,26 @@
+@model LibraryMS.Models.Book
+@{ ViewBag.Title = "Edit Book"; }
+
+<h2>Edit Book</h2>
+@if (!string.IsNullOrEmpty(Model.CoverImage))
+{
+    <img src="@Model.CoverImage" width="100" class="mb-3" />
+}
+@using (Html.BeginForm("Edit", "Books", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.HiddenFor(m => m.BookID)
+    <div class="mb-3">
+        <label>Title</label>
+        @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+    </div>
+    <div class="mb-3">
+        <label>Author</label>
+        @Html.TextBoxFor(m => m.Author, new { @class = "form-control" })
+    </div>
+    <div class="mb-3">
+        <label>Replace Cover Image</label>
+        <input type="file" name="CoverImageFile" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancel</a>
+}

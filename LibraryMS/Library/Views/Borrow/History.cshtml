@@ -1,0 +1,38 @@
+@model IEnumerable<LibraryMS.ViewModels.BorrowHistoryViewModel>
+@{ ViewBag.Title = "My Borrow History"; }
+
+<h2>My Borrow History</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Book Title</th><th>Borrow Date</th><th>Return Date</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BookTitle</td>
+                <td>@item.BorrowDate.ToShortDateString()</td>
+                <td>
+                    @if (item.ReturnDate.HasValue)
+                    {
+                        @item.ReturnDate.Value.ToShortDateString()
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning">Not Returned</span>
+                    }
+                </td>
+                <td>
+                    @if (!item.ReturnDate.HasValue)
+                    {
+                        using (Html.BeginForm("ReturnBook", "Borrow", FormMethod.Post))
+                        {
+                            @Html.Hidden("recordId", item.RecordID)
+                            <button type="submit" class="btn btn-sm btn-success">Return</button>
+                        }
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

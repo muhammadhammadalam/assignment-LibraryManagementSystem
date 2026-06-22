@@ -1,0 +1,20 @@
+@model IEnumerable<LibraryMS.Models.User>
+@{ ViewBag.Title = "Query 3: Never Borrowed"; }
+
+<h2>Query 3 — Students Who Never Borrowed Any Book</h2>
+<table class="table table-bordered table-striped">
+    <thead><tr><th>Name</th><th>Email</th></tr></thead>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Name</td>
+                <td>@student.Email</td>
+            </tr>
+        }
+    </tbody>
+</table>
+@if (!Model.Any())
+{
+    <p class="text-muted">Every student has borrowed at least one book.</p>
+}

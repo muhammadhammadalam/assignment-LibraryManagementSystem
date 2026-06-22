@@ -1,0 +1,34 @@
+@model IEnumerable<LibraryMS.Models.Book>
+@{ ViewBag.Title = "Manage Books"; }
+
+<h2>Manage Books</h2>
+<a href="@Url.Action("Create")" class="btn btn-success mb-3">+ Add Book</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr><th>Cover</th><th>Title</th><th>Author</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(book.CoverImage))
+                    {
+                        <img src="@book.CoverImage" width="60" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">No image</span>
+                    }
+                </td>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>
+                    <a href="@Url.Action("Edit", new { id = book.BookID })" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="@Url.Action("Delete", new { id = book.BookID })" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
